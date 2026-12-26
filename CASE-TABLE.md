@@ -1,0 +1,102 @@
+# Erdős #660 (EPAD 686ts2): case table producing the −6 term
+
+Source: `paper.tex` at commit [`143deaf`](https://github.com/Javilop/erdos-660-circles/tree/143deaf84b80241342ff0beb0306a9406a2513fe), with [CI run 51242334126](https://github.com/Javilop/erdos-660-circles/actions/runs/51242334126) passing. All `L…` numbers below are lines of `paper.tex` at that commit.
+
+**Outcome: no gap or error found in §8–§9.** Every case gives T − W ≤ 4, so d(P) ≥ n/2 − 6. Only the two Table 0 rows reach T − W = 4. Four wording points, none of them errors, are listed under "Checked".
+
+## Input from §7 (used as given, not part of this table)
+
+- Stack shape: at most 2 layers when aligned (e = 0) and at most 4 with the half-step twist (e = 1). All layers have s sides and the height step is h. See [L571–577](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L571-L577).
+- Spectrum: D_j = {j²h² + 2 − tr z : z ∈ e^{πiej/s}μ_s}, with |D_j| = s/2 + w_j and 2w_j = #({±1} ∩ coset j). Also W = Σ w_j and T = Σ_{k<j} |D_j ∩ D_k|. See [L579–596](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L579-L596).
+- Inequality (lower): d(P) ≥ Ls/2 + W − T − 1 ≥ n/2 + W − T − 2, using n ≤ Ls + 2. See [L597–604](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L597-L604). So the −6 term is exactly the claim **T − W ≤ 4** (L602).
+- Collisions: a collision between levels j > k means tr z − tr w = Δh² with Δ = j² − k² ∈ {1, 3, 4, 5, 8, 9}. Each level pair has its own weight ([L608–613](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L608-L613)). Each element of D_j ∩ D_k is one ordered trace pair, so T is the number of collisions.
+
+Values of W from L591, which I checked by enumeration:
+
+| | s odd | s even |
+|---|---|---|
+| L = 1 | 1/2 | 1 |
+| e = 0, L = 2 | 1 | 2 |
+| e = 1, L = 2 | 1 | 1 |
+| e = 1, L = 3 | 3/2 | 2 |
+| e = 1, L = 4 | 2 | 2 |
+
+## 1. The table
+
+Membership of ζ^i (ζ = e^{2πi/60}, i ∈ {0,…,30}) in level j is **i·s ≡ 30ej (mod 60)** ([L759](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L758-L760)). In the §9 tables, U = {0,…,30}; A and B are its even and odd elements; C and D are its elements ≡ 0 and ≡ 2 (mod 4) ([L720–736](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L720-L736)).
+
+| # | Case (premise) | Premise source | Count bound | W | T − W ≤ | What it excludes | Equality case | Refs |
+|---|---|---|---|---|---|---|---|---|
+| R0 | L = 1 | L602–603 | T = 0 | ≥ 1/2 | −1/2 | nothing to exclude, since there is no level pair | none | [L602–604](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L602-L604) |
+| §8a | Some collision uses a root ζ ∉ μ₄₂₀ | §8, Mann step | T ≤ 5, or T ≤ 4 if only one weight occurs (Lemma `projection`) | 1 if L = 2; ≥ 3/2 if L ≥ 3 | 3 (L = 2), 7/2 (L ≥ 3) | Roots whose order does not divide 420 (for example orders 8, 9, 11, 25) | none (strict) | [L617–641](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L617-L641), [L643–656](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L643-L656), [L695–697](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L695-L697) |
+| §8b | All roots in μ₄₂₀, at least one outside μ₆₀, and all scaled difference vectors are equal | §8, factor-seven step | as §8a (labels at a coordinate p ≠ 0) | as §8a | 3 or 7/2 | Roots whose order has the factor 7, first subcase | none | [L658–676](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L658-L676) |
+| §8c | Same as §8b, but two scaled vectors differ | §8, factor-seven step | T ≤ 4 (one weight, ≤ 2 vectors, ≤ 2 ordered pairs each) | ≥ 1 | 3 | Roots whose order has the factor 7, second subcase | none | [L678–693](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L678-L693) |
+| | *All remaining collisions use roots in μ₆₀ ([L696–697](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L695-L697)).* | | | | | | | |
+| T0a | e = 0, L = 2, s even. Sets ⊆ U, U | L760–761 | **Table 0** (U,U; Δ = 1): max 6 | 2 | **4** | — | **T = 6** at one of the residues ±360, ±242, ±602. Then h² ∈ {1, φ−1, φ} and 60 \| s. The 122-point example is here (s = 60, h = 1, key 360). | [L760–761](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L758-L763), [L780–803](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L780-L803) |
+| T2′ | e = 0, L = 2, s odd. Both sets ⊆ C | L761–763 | Positions 0 and 2 of **Table 2** (key rescaled by 4): max 3 | 1 | 2 | Aligned prisms with odd s | none | [L761–763](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L758-L763) |
+| T2 | e = 1, s odd, L = 2, 3 or 4. Sets ⊆ C, D, C, D | L765–766 | **Table 2**: max 3 | ≥ 1 | 2 | Twisted stacks with odd s | none | [L765–766](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L765-L766) |
+| T3 | e = 1, s ≡ 2 (mod 4), L = 2. Sets ⊆ A, B | L767–768 | **Table 3**: max 2 | 1 | 1 | Two-layer twisted stacks with s ≡ 2 (4) | none | [L767–768](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L767-L768) |
+| T1 | e = 1, s ≡ 2 (mod 4), L = 3 or 4. Sets ⊆ A, B, A, B | L767–768 | **Table 1**: max 5 | 2 | 3 | Three- or four-layer twisted stacks with s ≡ 2 (4) | none | [L767–768](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L767-L768) |
+| T0b′ | e = 1, 4 \| s, L = 2 | L768–770 | T = 0, because the odd level contains no root of μ₆₀ | 1 | −1 | — | none | [L768–772](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L768-L772) |
+| T0b | e = 1, 4 \| s, L = 3 or 4. Only the level pair (2,0), Δ = 4, contributes | L768–771 | **Table 0** rescaled: max 6 | 2 | **4** | — | **T = 6** with 4h² ∈ {1, φ−1, φ} and 60 \| s. §9 does not exclude this case. §10 excludes it under convex position ([L823–851](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L823-L851)), which is not needed for the −6 term. | [L768–772](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L768-L772), [L774–778](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L774-L778) |
+
+The rows cover every case: R0 is L = 1; §8a–§8c are collisions with some root outside μ₆₀; the remaining rows split on e, on s mod 4, and on L.
+
+**How the rows sum to −6.** Let max(T − W) be the largest value in the "T − W ≤" column: it is 4 = 6 − 2, from rows T0a and T0b.
+
+```
+d(P) ≥ |∪_j D_j| − 1                        zero is adjoined at L585–586; remove it        (−1)
+     ≥ Σ_j |D_j| − Σ_{k<j} |D_j ∩ D_k| − 1  inclusion–exclusion
+     = Ls/2 + W − T − 1                     L599
+     ≥ (n − 2)/2 + W − T − 1                n ≤ Ls + 2: at most two axial points, L600  (−1)
+     = n/2 − 2 − (T − W)
+     ≥ n/2 − 2 − 4 = n/2 − 6                max(T − W) = 6 − 2, rows T0a/T0b             (−4)
+```
+
+So −6 is made of four parts: −1 for the zero distance, −1 for the two axial points, −6 for the six Table 0 collisions, and +2 for W, since ±1 are self-inverse in two zero-offset levels. Equality in the count needs T = 6 in a Table 0 row and n = Ls + 2. The same chain gives Ls − n < 10 when d(P) < n/2 ([L776–777](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/paper.tex#L774-L778)).
+
+## 2. Justifications that do not fit in a cell
+
+- **Lemma `projection` (§8a, §8b).** Distinct collisions correspond to distinct ordered label pairs. For a fixed weight there are at most 2 such pairs with both labels nonzero, because two unit circles meet in at most two points. There are at most 2 more with a zero label: then the displacement has modulus 1, the nonzero label fixes its trace, and the collision equation fixes the other trace. So each weight gives at most 4 collisions. For two weights with ratio a/b in lowest terms, u/a = u′/b is an algebraic integer by Bézout. Its conjugates have modulus ≤ 2/a and ≤ 2/b, so a, b ≤ 2. Among {1, 3, 4, 5, 8, 9}, only the pair {4, 8} qualifies. Then |u| = 2 for the weight-8 difference, which allows only one pair. That gives T ≤ 4 + 1 = 5. Weights 4 and 8 together need L = 4, where W = 2.
+- **§8a.** B = ζμ₂₁₀ is disjoint from B⁻¹ exactly when ζ ∉ μ₄₂₀. Comparing two collisions eliminates h² and leaves a rational relation with 8 root occurrences. By Mann's theorem, each minimal vanishing part has ratios of order dividing 2·3·5·7 = 210. So each part lies entirely inside B or entirely outside it. Keeping only the terms in B gives Δ′u = Δu′: the label differences are proportional to the weights, with nonzero v = u/Δ coming from the chosen collision.
+- **§8b and §8c.** μ₄₂₀ = μ₆₀ × μ₇. Since [ℚ(μ₄₂₀):ℚ(μ₆₀)] = 96/16 = 6, the only relation among the seven-vectors is the all-ones vector. If all scaled vectors are equal, the entries at a coordinate p ≠ 0 serve as labels and Lemma `projection` applies. Otherwise two vectors differ by a nonzero constant. Their supports then have sizes 4 and 3, are complementary, and carry constant entries. This forces a single weight and at most two vectors, each with at most 2 ordered trace pairs, so T ≤ 4.
+- **Why a modular table bounds T (L710–718).** Every collision gives the same element 360h² of ℤ[ζ], since 360/Δ is an integer for every weight. The map ζ ↦ 259 mod 4021 is a ring homomorphism, so the true T is at most the multiplicity of one residue. Dropping index sets or level pairs only lowers multiplicities (L771–772). Rescaling by 4 in rows T2′ and T0b leaves multiplicities unchanged.
+- **Routing (L758–772).** If e = 0, then i·s ≡ 0 (mod 60); for odd s this forces 4 | i, so i ∈ C. If e = 1 and s is odd: j even forces i ≡ 0 (mod 4) and j odd forces i ≡ 2 (mod 4). If s ≡ 2 (mod 4): j even forces i even and j odd forces i odd. If 4 | s: for odd j, i·s ≡ 30 (mod 60) is impossible modulo 4.
+- **Table 0 equality (L780–803).** Exactly six residues have multiplicity 6. Each is fully used by six exact pairs with difference 1, φ−1 or φ, or the negatives. The least common multiple of the root orders in each row is 60. Both levels have zero angular offset, so 60 | s.
+
+## 3. Checked
+
+What I checked myself:
+
+1. **Repository checker** re-run with `python3 -I -B checks/cosines.py`. All checks pass: the four modular tables (930/1410/368/240 entries, maxima 6/5/3/2), the exact Φ₆₀ witnesses, the exact Φ₄₂₀ sweep (96 patterns, max T − W = 4), and rejection of all six mutated inputs.
+2. **Independent recomputation** with my own script, [`checks/case_table.py`](checks/case_table.py). It works in exact arithmetic in ℤ[x]/Φ₆₀, with Φ₆₀ derived from x⁶⁰ − 1 and equal to the polynomial at L797, and also reduces mod 4021.
+   - Entries 930/1410/368/240, residue bins 428/1030/254/236, and maximum residue multiplicity 6/5/3/2 all match L730–733.
+   - The exact maximum multiplicities, before reduction, are 6/4/2/1. Reduction loses nothing in Table 0 and is only looser in Tables 1–3.
+   - 4021 is prime, 259 has order 60, and Φ₆₀(259) ≡ 0 (mod 4021).
+3. **Six-hit keys.** The residues of multiplicity 6 are exactly {242, 360, 602, 3419, 3661, 3779}. They are the images of exactly six exact keys: ±360, ±360(φ−1) and ±360φ. I recomputed the three pair lists at L789–791 exactly. 360·t₁₀, 360·t₁₂ and 360·t₆ map to 360, 242 and 602.
+4. **Routing brute force.** I enumerated every s = 1…60 (membership depends only on s mod 60), e ∈ {0, 1} and every allowed L.
+   - The actual index sets always lie inside the sets of the stated table.
+   - The actual maximum T, using only positive real keys, never exceeds the table maximum. Per row it is 6 (T0a), 6 (T0b), 4 (T1), 2 (T2), 1 (T2′) and 1 (T3).
+   - The maximum of T − W is 4. It is attained exactly at s ≡ 0 (mod 60) with e = 0, L = 2 and with e = 1, L ∈ {3, 4}. This matches the tight set in the repo's own exact μ₄₂₀ sweep ([cosines.py L109–143](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/checks/cosines.py#L109-L143)).
+   - The W table above, and the claims W ≥ 1 for L ≥ 2 and W ≥ 3/2 for L ≥ 3 (L603–604), also hold.
+5. **122-point example.** It has 55 distances, which is n/2 − 6. EPAD has already checked this; I re-ran it only as an end-to-end check of row T0a.
+6. **§8 proofs read line by line**: the Bézout and norm bound, B ∩ B⁻¹ = ∅, Mann's bound with 8 occurrences giving 210, the degree 6, and the 4 + 3 support argument. I found no gap.
+7. **Lean.** I did not re-run it, because no Lean toolchain is installed locally. `gh` reports run 51242334126 on `143deaf` with conclusion `success`. The Lean statements behind the rows are:
+   - Table 0: `aligned` ([Basic.lean L92](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/formal/Basic.lean#L92-L93))
+   - Table 1: `twistedEven` (L94)
+   - Table 2: `twistedOdd` (L96)
+   - Table 3: `twistedTwo` (L99–101)
+   - Six-hit exclusion: `sixKeys` (L104–119)
+
+   The order inside `mix` ([L16–18](https://github.com/Javilop/erdos-660-circles/blob/143deaf84b80241342ff0beb0306a9406a2513fe/formal/Basic.lean#L12-L21)) matches the level pairs (1,0), (2,0), (2,1), (3,0), (3,1), (3,2) and the weights 1, 4, 3, 9, 8, 5.
+
+**Wording points (no errors found):**
+
+- (a) The column header "Distinct keys" (L728) counts residues mod 4021, not exact keys; the exact counts are 434/1168/256/240. "Distinct residues" would be accurate.
+- (b) "with W = 2" at L770 (twisted, 4 | s) holds only for L = 3, 4. For L = 2 there is no level pair (2,0), so T = 0 (row T0b′). The text leaves this implicit.
+- (c) For the aligned case with odd s (L761–763), the text does not state W = 1. T ≤ 3 is enough either way.
+- (d) L751 and L754 link to `blob/main`, not to the commit, so those links can drift.
+
+Rows T0b genuinely reach T − W = 4 in the count. Nothing in §9 excludes them; §10 does, and only in convex position. Theorem 1's −6 term does not depend on this.
+
+**Not needed for this table:** the §10 classification, the §11 coordinates and the bounded range of §§4–5. The table takes the §7 output (L571–604) as input.

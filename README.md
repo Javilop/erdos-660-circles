@@ -2,7 +2,7 @@
 
 Javi Lopez · 23 December 2026
 
-[Article](paper.pdf) · [Source](paper.tex) · [Finite checks](checks/cosines.py) · [Lean 4](formal/Basic.lean) · [Public runs](https://github.com/Javilop/erdos-660-circles/actions)
+[Article](paper.pdf) · [Source](paper.tex) · [Finite checks](checks/cosines.py) · [Lean 4](formal/Basic.lean) · [Public runs](https://github.com/Javilop/erdos-660-circles/actions) · [Case table for the −6 term](CASE-TABLE.md)
 
 This is a partial result on [Erdős #660](https://www.erdosproblems.com/660). The general question asks whether every convex polyhedron with $n$ vertices determines at least $(1-o(1))n/2$ distinct distances.
 
@@ -26,6 +26,7 @@ Run the following at the repository root with Python 3.10 or later, Lean 4.36.0,
 ```bash
 sha256sum --check SHA256SUMS
 python3 -B checks/cosines.py
+python3 -B checks/case_table.py
 python3 -B formal/verify.py
 bash checks/build.sh
 ```

@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
       - run: sha256sum --check SHA256SUMS
       - run: python3 -B checks/cosines.py
+      - run: python3 -B checks/case_table.py
       - name: Install TeX and Poppler
         run: |
           sudo apt-get update -qq
