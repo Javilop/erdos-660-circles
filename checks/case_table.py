@@ -60,12 +60,17 @@ for n, rows in TABLES.items():
     E = list(entries(rows))
     cm = Counter(((tm[i]-tm[l])*f) % P for j, k, i, l, f in E)
     ce = Counter(scal(f, sub(t[i], t[l])) for j, k, i, l, f in E)
-    print(n, len(E), len(cm), max(cm.values()), len(ce), max(ce.values()))
+    counts = (len(E), len(cm), max(cm.values()), len(ce), max(ce.values()))
+    expected = [(930, 428, 6, 434, 6), (1410, 1030, 5, 1168, 4),
+                (368, 254, 3, 256, 2), (240, 236, 2, 240, 1)]
+    assert counts == expected[n], (n, counts)
+    print(n, *counts)
     if n == 0:
         six = sorted(r for r in cm if cm[r] == 6); print("   six-hit residues:", six, " as +-:", sorted({min(r, P-r) for r in six}))
         sixe = [k for k in ce if ce[k] == 6]
-        print("   exact six-hit keys (float value /360):", sorted(round(sum(c*cos(2*pi*i/60)*1 for i, c in enumerate(k)) and 0 or 0, 1) for k in sixe) if False else
-              sorted(round(sum(c*(cos(2*pi*i/60)) for i, c in enumerate(k))/360, 9) for k in sixe))
+        assert len(sixe) == 6 and sorted(img(k) for k in sixe) == six
+        print("   exact six-hit keys (float value /360):",
+              sorted(round(sum(c*cos(2*pi*i/60) for i, c in enumerate(k))/360, 9) for k in sixe))
         # exact six-hit keys map to the six-hit residues one-to-one
         print("   residues of exact six-hit keys:", sorted(img(k) for k in sixe))
 
@@ -91,7 +96,7 @@ def route(s, e, L):
             f = 360 // (j*j-k*k)
             for i in I[j]:
                 for l in I[k]:
-                    if i != l and tf[i]-tf[l] > 1e-9:   # key 360h^2 must be a positive real
+                    if i < l:  # cos is strictly decreasing on [0, pi], so the key is positive
                         keys[scal(f, sub(t[i], t[l]))] += 1
     T = max(keys.values(), default=0)
     return I, W, T
@@ -112,12 +117,15 @@ for s in range(1, 61):
                 if L >= 3: assert W == 2
             assert T <= cap, (s, e, L, T, cap)
             assert W >= (1 if L >= 2 else 0) and (L < 3 or W >= Fraction(3, 2))
-            per[(tab, e, L)] = max(per.get((tab, e, L), Fraction(-99)), T-W); per.setdefault(("Tmax", tab, e, L), 0); per[("Tmax", tab, e, L)] = max(per[("Tmax", tab, e, L)], T)
+            prev_T, prev_diff = per.get((tab, e, L), (0, Fraction(-99)))
+            per[(tab, e, L)] = (max(prev_T, T), max(prev_diff, T-W))
             worst = max(worst, T-W)
             if T-W == 4: tight.add((s, e, L))
+assert worst == 4 and tight == {(60, 0, 2), (60, 1, 3), (60, 1, 4)}
 print("max T-W over all (s mod 60, e, L):", worst)
 print("tight cases (s,e,L):", sorted(tight))
-for k in sorted(per): print("   route", k, "max T-W =", per[k])
+for k, (t_max, diff_max) in sorted(per.items()):
+    print("   route", k, "max T =", t_max, "max T-W =", diff_max)
 
 # --- 122-point example: d = 55 = n/2 - 6 ---
 s = 60; pts = [(cos(2*pi*i/s), __import__('math').sin(2*pi*i/s), j) for i in range(s) for j in (0, 1)] + [(0, 0, 1-phi_), (0, 0, phi_)]
