@@ -1,5 +1,7 @@
 # Erdős #660 (EPAD 686ts2): case table producing the −6 term
 
+**Supplement of 27 December 2026** · [From a busy circle to the polygon stack](#from-a-busy-circle-to-the-polygon-stack)
+
 Source: `paper.tex` at commit [`143deaf`](https://github.com/Javilop/erdos-660-circles/tree/143deaf84b80241342ff0beb0306a9406a2513fe), with [CI run 51242334126](https://github.com/Javilop/erdos-660-circles/actions/runs/51242334126) passing. All `L…` numbers below are lines of `paper.tex` at that commit.
 
 **Outcome: no gap or error found in §8–§9.** Every case gives T − W ≤ 4, so d(P) ≥ n/2 − 6. Only the two Table 0 rows reach T − W = 4. Four wording points, none of them errors, are listed under "Checked".
@@ -100,3 +102,135 @@ What I checked myself:
 Rows T0b genuinely reach T − W = 4 in the count. Nothing in §9 excludes them; §10 does, and only in convex position. Theorem 1's −6 term does not depend on this.
 
 **Not needed for this table:** the §10 classification, the §11 coordinates and the bounded range of §§4–5. The table takes the §7 output (L571–604) as input.
+
+## From a busy circle to the polygon stack
+
+This supplement supplies the input to the table above. It concerns only the
+three hypotheses of [Theorem 1](paper.tex#L76-L92). Assume $d(P)<n/2$.
+The [distance set](paper.tex#L153-L169) includes zero and has size
+less than $n/2+1$. The off-axis population is $N\ge n-2$. For a fixed
+pin, a parameter pair specifies the target radius and absolute height
+difference, hence at most two target layers. Cosine has fibres of size at
+most two.
+
+### 1. Why the third hypothesis suffices for the reduction
+
+Start here only for hypotheses 1 and 2. Use the
+[incidence estimate](paper.tex#L204-L208) proved in
+[Section 3](paper.tex#L210-L298) for $|Q|=n-o(n)$. Then follow
+[lines 302–335](paper.tex#L302-L335).
+
+* Cauchy gives at least $(2-o(1))m^2 n$ equal-distance pairs.
+  Discarding different parameters costs $o(m^2n)$. Grouping at most two
+  layers and two angular differences per value costs a factor of four in
+  the sum of squares. Weighted averaging therefore gives a layer $B$
+  with angular energy at least $0.49m^2|B|$. Since this energy is at
+  most $m|B|^2$, we have $0.49m\le |B|\le m$.
+* Popular differences with multiplicity at least $m/5$ support at least
+  $0.29m|B|$ edges. Thus $\delta=1/4$ works. For the selected
+  neighborhood $X$, the bound on bad pairs follows from
+  $T\le\delta m |X|/50$ and $|X|\ge\delta m/2$. Removing vertices with
+  more than $|X|/4$ bad partners removes at most $4|X|/25$. Any two
+  survivors have at least $|X|/2$ possible middle vertices. Each side
+  has at least $\delta^2|B|/100$ choices of common neighbor. This gives
+  $\gg m^3$ walks for each selected endpoint difference. Their ordered
+  labels recover the walk from its first point and determine that
+  difference. At most $(5m)^4$ labels in tuples give $|U-U|\ll m$.
+* In the [torsion quotient](paper.tex#L337-L359), each projected
+  difference in $T_h-T$ has at least $h$ lifts by fixing the second
+  point. The sets decrease with $h$, so their sizes can be summed.
+  For affine dimension $j\ge l/2$ use the cited difference-set
+  dimension bound and $|T_h|\ge j+1$. For $j<l/2$, the image of
+  $T$ spans the quotient of dimension $l-j$, giving at least
+  $l-j+1$ disjoint translates. Either way
+  $(l+1)|U|\le4|U-U|$. The resulting rank is bounded and
+  $|U|/\sqrt n$ tends to infinity. No bound on torsion is needed.
+
+### 2. Where the error E enters
+
+For hypothesis 3 one starts directly at
+[lines 363–398](paper.tex#L363-L398). Use the distinguished subset of
+size $a\ge C_r\sqrt n$ on the reference circle. Other layer sizes
+remain unchanged. A collision on two cosets has monomials of rank at most
+$2r$. For unequal parameters the unit-equation theorem bounds
+nondegenerate solutions after fixing a constant term or dividing by
+a monomial. In the zero-constant case a vanishing pair across the two
+variables would require equal coefficient magnitudes, which unequal
+parameters exclude. A vanishing pair within one variable fixes it up
+to two choices. Thus unequal parameters cost $O_r(1)$ per pair of pieces.
+
+In [the overlap lemma](paper.tex#L400-L435), $\lceil4n/a\rceil$
+disjoint translates counted layer by layer would give at least $n$
+values before cross-parameter losses, allowing the two factors of two
+above. The loss is $O_r((n/a)^2)$, too small for large $C_r$.
+Maximality covers all layers by fewer than $\lceil4n/a\rceil$ cosets
+in total. Allowing at most $J=20000$ uses per target layer now costs
+$O_r(J^2(n/a)^2)\le E=10^{-12}n$ after increasing $C_r$.
+This bounds the excess of the sum of parameter-union sizes over the
+global distance-set size, separately for **each** admissible list.
+
+### 3. Common radius and large layer
+
+[Lines 439–455](paper.tex#L439-L455) start with $N/2$ contributions
+from the lowest pin at each radius. If there are multiple radii, one
+alternating matching on the path covers weight at least $N/2$. Per
+edge keep the heavier target, then at least half the mass when breaking
+height ties, then half after cosine. This gains $N/16$ in distinct new
+parameters before intersections. Indeed the new products lie strictly
+between consecutive squared radii. Two uses per target are permitted,
+so the overlap bound rules this out. The reference radius is one.
+
+[Lines 457–526](paper.tex#L457-L526) are needed before absorbing an
+error proportional to $E$ into a layer size. At threshold $t$, each
+weak target forces the pivot difference set to have size $h<1.04t$.
+The overlap $2m_i-h>m_i/2$ makes it a subgroup. A weak target places
+at least $h(1-\eta)t/m_j\ge0.98t$ angles in a single coset
+($\eta=0.01$). Relative to a common pivot pin this coset equals its
+negative. The two possible cosets together hold at most $4h$ points by
+noncollinearity, hence at most four weak targets. Excluding the pivot
+loses at most one more.
+
+Keeping the largest threshold per gap leaves at least $L(t)-5$ gaps
+at or above each threshold. Sum the rounded-down sizes after removing
+five largest layers. Retaining only 10,000 thresholds per target loses
+less than $0.001N$ by the geometric series at ratio $1/1.002$,
+and costs at most 20,000 uses with two pins each. If $M<10^{-4}n$,
+then $M/N<0.000101$ for large $n$. Thus the pre-intersection total
+divided by $N$ exceeds
+
+$$
+ \frac{1.01}{2}\left(\frac{1-5(0.000101)}{1.002}-0.001\right)>0.502 ,
+$$
+
+contradicting the same bound. Hence $M\ge10^{-4}n$ and $E/M\le10^{-8}$.
+
+### 4. Every loss in the identification
+
+In [lines 530–569](paper.tex#L530-L569), use one bottom pin against
+all layers. Distinct gaps give a baseline $N/2$. One change at one
+gap has allowance less than $n/2+1+E-N/2\le E+2$ over that baseline.
+
+| Step | Calculation |
+| --- | --- |
+| Replace gap zero by the largest layer | $M-m_1\le 2E+4$ |
+| Reverse one positive gap | $m_1-m_i\le 2E+4$ |
+| Combine these two separate comparisons | $m_i\ge M-4E-8\ge M-5E$ since $E\ge10$ |
+| An extra gap | It would cost at least $(M-5E)/2>E+2$. Positive differences therefore form the same height list after translation, giving consecutive steps. |
+| Two pins at the same gap | At most $M/2+E+2$ cosine values, hence at most $M+2E+4$ angles including both signs. |
+| Any two signed translates | Intersection at least $2(M-5E)-(M+2E+4)=M-12E-4\ge M-13E$ |
+
+At gap zero this last number exceeds $m_i/2$, so each $H_i=B_i-B_i$
+is a subgroup by the common-start argument. Its size lies between
+$M-5E$ and $M^2/(M-13E)\le M+14E$, since $M\ge182E$.
+Pairwise intersections exceed half of either size, so all groups
+coincide. At gap one, intersecting cosets agree, even after negation.
+Modulo the common subgroup of size $s$ the step is zero or $\pi/s$.
+Three layers in one coset would share a direction because
+$3(s-M+5E)\le57E<s$. This gives the two or four layers of the
+[stack used in the table](paper.tex#L571-L604). Each layer has
+more than $s/2$ elements, so the actual differences fill each required
+coset.
+
+This written guide, prepared by OpenAI Codex for Javi Lopez, uses the
+cited incidence, dimension and unit-equation theorems. The finite
+collision counts do not validate those inputs.
